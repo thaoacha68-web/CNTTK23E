@@ -1,0 +1,67 @@
+@baseUrl = http://localhost:5000
+
+### 1. Health / GET /
+GET {{baseUrl}}/
+
+### 2. Nop bai hop le, priority mac dinh 1 -> 202
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 6,
+  "studentId": "SV001",
+  "answerText": "Bai lam mau co do dai du de duoc cham diem binh thuong."
+}
+
+### 3. Xem trang thai theo submissionId (thay ID bang gia tri tra ve o ca 2)
+GET {{baseUrl}}/api/submissions/1001
+
+### 4. ID khong ton tai -> 404
+GET {{baseUrl}}/api/submissions/999999
+
+### 5. Thieu answerText -> 400
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 6,
+  "studentId": "SV002"
+}
+
+### 6. JSON sai -> 400
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{ abc
+
+### 7. BT1: priority 3 hop le -> 202, worker in priority=3
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 6,
+  "studentId": "SV003",
+  "answerText": "Bai lam BT1 voi uu tien khan cap.",
+  "priority": 3
+}
+
+### 8. BT1: priority 9 khong hop le -> 400
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 6,
+  "studentId": "SV004",
+  "answerText": "Bai lam khong hop le.",
+  "priority": 9
+}
+
+### 9. Tat RabbitMQ roi goi API: publisher tra 503 (ghi chu ca loi)
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 6,
+  "studentId": "SV005",
+  "answerText": "Thu khi broker khong san sang."
+}

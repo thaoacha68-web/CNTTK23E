@@ -1,0 +1,37 @@
+@submission = http://localhost:5000
+
+### GET gateway health
+GET {{submission}}/
+
+### Valid submission; answer length is enough for score 8
+POST {{submission}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001","answerText":"gRPC dung hop dong .proto de tao client stub va server stub."}
+
+### Short answer; score 3
+POST {{submission}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001","answerText":"ok"}
+
+### Missing answerText; expected 400
+POST {{submission}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001"}
+
+### Malformed JSON; expected 400
+POST {{submission}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001","answerText":
+
+### Read gRPC grading history (BT1)
+GET {{submission}}/api/submissions/history/SV001
+
+### With Grading.GrpcService stopped, expected 503
+POST {{submission}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001","answerText":"gRPC dung hop dong proto"}
